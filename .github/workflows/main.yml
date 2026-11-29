@@ -1,7 +1,6 @@
 name: GitHub-Profile-Summary-Cards
 
 on:
-  create:
   push:
   schedule: # execute every 24 hours
     - cron: "0 0 * * *"
@@ -13,11 +12,13 @@ jobs:
     name: generate-github-cards
     permissions:
       contents: write
-      
+
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
           GITHUB_TOKEN: ${{ secrets.STATS_README_TOKEN }}
         with:
           USERNAME: ${{ github.repository_owner }}
+          TIME_ZONE: Asia/Singapore
+          THEME: nord_dark
